@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #fce7f3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        #quote {
+            font-size: 21px;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        #author {
+            color: #777;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5b21b6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>✨ Quote of the Day</h1>
+
+        <p id="quote">Loading quote...</p>
+        <p id="author"></p>
+
+        <button onclick="newQuote()">New Quote</button>
+    </div>
+
+    <script>
+        const quotes = [
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt"
+            },
+            {
+                text: "Dream big and dare to fail.",
+                author: "Norman Vaughan"
+            },
+            {
+                text: "The future depends on what you do today.",
+                author: "Mahatma Gandhi"
+            },
+            {
+                text: "Never give up on your dreams.",
+                author: "Unknown"
+            },
+            {
+                text: "Stay positive and work hard.",
+                author: "Unknown"
+            },
+            {
+                text: "Great things take time.",
+                author: "Unknown"
+            },
+            {
+                text: "Do what you can with what you have.",
+                author: "Theodore Roosevelt"
+            },
+            {
+                text: "Success is the sum of small efforts.",
+                author: "Robert Collier"
+            },
+            {
+                text: "Every moment is a fresh beginning.",
+                author: "T.S. Eliot"
+            },
+            {
+                text: "Keep moving forward.",
+                author: "Walt Disney"
+            }
+        ];
+
+        let previous = -1;
+
+        function newQuote() {
+            let random;
+
+            do {
+                random = Math.floor(Math.random() * quotes.length);
+            } while (random === previous);
+
+            previous = random;
+
+            document.getElementById("quote").textContent =
+                '"' + quotes[random].text + '"';
+
+            document.getElementById("author").textContent =
+                "— " + quotes[random].author;
+        }
+
+        window.onload = newQuote;
+    </script>
+
+</body>
+</html>
